@@ -22,6 +22,7 @@ dependencies = [
   "opencv-python==4.12.0.88",
   "dacite",
   "transforms3d",
+  "meteorjson[orjson]>=3.13.0,<4",
 ]
 
 # mani_skill is pinned to the released 3.0.1 rather than mani_skill_nightly, which is what this
@@ -45,3 +46,7 @@ soframe-policy = { path = "../../policy", editable = true }
 [tool.uv.build-backend]
 module-name = "soframe_rl_maniskill"
 module-root = "src"
+
+[tool.uv]
+# orjson has unpatched CVEs (VU#691395); meteorjson[orjson] serves `import orjson`.
+exclude-dependencies = ["orjson"]
