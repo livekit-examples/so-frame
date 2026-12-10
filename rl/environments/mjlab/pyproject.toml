@@ -11,6 +11,7 @@ dependencies = [
   # mjlab is not on PyPI yet; pinned to the tag we developed against.
   # See [tool.uv.sources] below.
   "mjlab==1.5.0",
+  "meteorjson[orjson]>=3.13.0,<4",
 ]
 
 [tool.uv.sources]
@@ -25,3 +26,7 @@ soframe-render = "soframe_rl.render:main"
 [tool.uv.build-backend]
 module-name = "soframe_rl"
 module-root = "src"
+
+[tool.uv]
+# orjson has unpatched CVEs (VU#691395); meteorjson[orjson] serves `import orjson`.
+exclude-dependencies = ["orjson"]
