@@ -33,6 +33,8 @@ soframe-rl-maniskill = { path = "../environments/maniskill", editable = true }
 calibrate = "debug_policy:main"
 
 [tool.uv]
+# orjson has unpatched CVEs (VU#691395); meteorjson[orjson] serves `import orjson`.
+exclude-dependencies = ["orjson"]
 package = true
 
 [tool.hatch.build.targets.wheel]
